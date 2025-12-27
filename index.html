@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تطبيق محراب - مواقيت الصلاة والقرآن والأذكار والمساجد القريبة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تطبيق محراب الإسلامي: مواقيت الصلاة، القرآن الكريم، الأذكار اليومية، المساجد القريبة، بدون إعلانات وبدون خوادم — كل شيء يتم على جهازك.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:"Cairo",sans-serif;
+      color:#fff;
+      background:radial-gradient(circle at top,#201134 0%,#050308 75%);
+      line-height:1.9;
+    }
+    a{text-decoration:none;color:inherit;}
+    .container{max-width:1100px;margin:auto;padding:0 16px;}
+
+    /* زر */
+    .btn{
+      display:inline-block;
+      background:#f5c74d;
+      color:#2f1b00;
+      padding:10px 22px;
+      border-radius:50px;
+      font-weight:700;
+      box-shadow:0 6px 20px rgba(245,199,77,.45);
+      transition:.15s;
+      font-size:.98rem;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-2px);}
+
+    /* شريط علوي */
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(5,3,12,.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:18px;padding:10px 0;
+    }
+    .logo{display:flex;align-items:center;gap:10px;}
+    .logo-icon{
+      width:34px;height:34px;border-radius:12px;
+      background:radial-gradient(circle at 20% 0,#f9e58b,#f4b844 45%,#8f6cff 100%);
+      display:flex;align-items:center;justify-content:center;
+      color:#2b1240;font-weight:800;
+    }
+    .logo-text-main{font-weight:700;font-size:1.05rem;}
+    .logo-text-sub{font-size:.8rem;opacity:.85;}
+
+    .nav-links{display:flex;gap:14px;font-size:.9rem;}
+    .nav-links a{padding:4px 10px;border-radius:999px;transition:.2s;opacity:.9;}
+    .nav-links a:hover{background:rgba(255,255,255,.08);}
+
+    /* هيرو */
+    .hero{
+      padding:70px 0 60px;
+      background:radial-gradient(circle at top,#2a1544 0%,#050308 80%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-content{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px;
+    }
+    .hero-text{flex:1;min-width:280px;}
+    .hero-text h1{font-size:2.8rem;font-weight:700;margin-bottom:12px;color:#f8d86a;}
+
+    .hero-text p{
+      font-size:1.05rem;
+      opacity:.9;
+      margin-bottom:20px;
+    }
+
+    .hero-badges{
+      margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;
+    }
+    .hero-badges span{
+      padding:4px 12px;border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.07);
+    }
+
+    /* موكاب الهاتف */
+    .hero-phone{flex:1;display:flex;justify-content:center;min-width:260px;}
+    .phone-mockup{
+      width:330px;height:680px;padding:14px;border-radius:38px;
+      background:linear-gradient(135deg,#d1d1d1,#444);
+      border:4px solid #000;
+      box-shadow:0 18px 50px rgba(0,0,0,.7);
+      position:relative;
+    }
+    .phone-mockup img{
+      width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;
+    }
+    .phone-mockup::before{
+      content:"";width:150px;height:26px;background:#000;
+      border-radius:0 0 18px 18px;
+      position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    }
+
+    /* أقسام */
+    section{padding:60px 0;}
+    .title{text-align:center;font-size:1.9rem;font-weight:700;margin-bottom:10px;}
+    .subtitle{text-align:center;opacity:.85;margin-bottom:40px;max-width:600px;margin-inline:auto;}
+
+    /* المميزات */
+    .features{
+      display:grid;gap:22px;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    }
+    .feature{
+      background:rgba(255,255,255,.03);
+      border-radius:18px;padding:18px 18px 20px;
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(8px);
+      box-shadow:0 14px 30px rgba(0,0,0,.45);
+    }
+    .feature h3{color:#f6d568;font-size:1.05rem;margin-bottom:8px;}
+    .feature p{font-size:.93rem;opacity:.9;}
+
+    /* سكرينشوتات */
+    .screenshots{
+      display:grid;gap:18px;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    }
+    .screenshots img{
+      width:100%;height:420px;object-fit:cover;border-radius:20px;
+      border:1px solid rgba(255,255,255,.05);
+      box-shadow:0 14px 34px rgba(0,0,0,.55);
+      background:#000;
+    }
+
+    /* سياسة الخصوصية */
+    .policy{
+      background:rgba(0,0,0,.25);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.1);
+      padding:24px 20px 26px;
+      box-shadow:0 16px 40px rgba(0,0,0,.55);
+    }
+    .policy h3{font-size:1.25rem;margin-bottom:10px;color:#f6d568;}
+    .policy p{font-size:.96rem;margin-bottom:10px;opacity:.92;}
+    .policy ul{margin:8px 0 14px;padding-right:18px;font-size:.94rem;opacity:.92;}
+    .policy li{margin-bottom:6px;}
+
+    footer{
+      text-align:center;padding:22px 0 26px;
+      border-top:1px solid rgba(255,255,255,.08);
+      font-size:.9rem;opacity:.8;margin-top:30px;
+    }
+
+    @media(max-width:800px){
+      .hero-content{flex-direction:column-reverse;text-align:center;}
+      .hero-text h1{font-size:2.2rem;}
+      .nav-links{display:none;}
+      .hero-badges{justify-content:center;}
+    }
+    @media(max-width:480px){
+      .phone-mockup{width:270px;height:560px;}
+      .screenshots img{height:340px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- شريط علوي -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <div class="logo-icon">م</div>
+        <div>
+          <div class="logo-text-main">محراب</div>
+          <div class="logo-text-sub">تطبيق الأذان والقرآن والأذكار</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#screens">الصور</a>
+        <a href="#privacy">سياسة الخصوصية</a>
+      </nav>
+
+      <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" class="btn" target="_blank">
+        تحميل التطبيق
+      </a>
+    </div>
+  </div>
+
+  <!-- هيرو -->
+  <header class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <h1>تطبيق محراب</h1>
+
+        <p>
+        رفيقك الإسلامي اليومي لمواقيت الصلاة والقرآن والأذكار والمساجد القريبة،
+        بتجربة هادئة 100% بدون إعلانات وبدون أي خوادم تجمع بياناتك — كل شيء يتم على جهازك فقط.
+        </p>
+
+        <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" class="btn" target="_blank">
+          تحميل التطبيق من Google Play
+        </a>
+
+        <div class="hero-badges">
+          <span>✔ يعمل بدون إعلانات</span>
+          <span>✔ لا خوادم — خصوصيتك محفوظة</span>
+          <span>✔ وضع ليلي ونهاري</span>
+        </div>
+      </div>
+
+      <div class="hero-phone">
+        <div class="phone-mockup">
+          <img src="URL_TO_SCREENSHOT" alt="صورة من تطبيق محراب">
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- المميزات -->
+  <section id="features">
+    <div class="container">
+      <h2 class="title">لماذا تختار تطبيق محراب؟</h2>
+      <p class="subtitle">تطبيق واحد يجمع أهم ما يحتاجه المسلم في يومه — بدون إعلانات، بدون خوادم، خصوصيتك أولًا.</p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>📍 مواقيت دقيقة</h3>
+          <p>حساب مواقيت الصلاة حسب موقعك الجغرافي بدون إرسال بياناتك — كل الحسابات تتم على الجهاز.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🔔 أذان وتنبيهات</h3>
+          <p>اختَر توقيتات الأذان والتنبيهات كما تشاء، مع إمكانية التخصيص الكامل — بدون اتصال بخادم.</p>
+        </div>
+
+        <div class="feature">
+          <h3>📖 القرآن الكريم</h3>
+          <p>قراءة مريحة للقرآن بخط واضح — ويمكنك الاستماع للتلاوات عند توفر الإنترنت.</p>
+        </div>
+
+        <div class="feature">
+          <h3>✨ الأذكار اليومية</h3>
+          <p>أذكار الصباح والمساء وأدعية متنوعة مع عدّاد — بياناتك الشخصية لا تخرج من جهازك.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🧭 القبلة</h3>
+          <p>بوصلة قبلة لتحديد الاتجاه الصحيح بدون الحاجة لاتصال بخادم.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🕌 المساجد القريبة</h3>
+          <p>اكتشف أقرب مسجد إليك — الخرائط مباشرة من Google، بدون خادم وسيط.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صور -->
+  <section id="screens">
+    <div class="container">
+      <h2 class="title">لقطات من التطبيق</h2>
+      <p class="subtitle">صور حقيقية من داخل تطبيق محراب</p>
+
+      <div class="screenshots">
+        <img src="URL_TO_screen-prayer-dark.jpg" alt="شاشة مواقيت الصلاة - الوضع الليلي">
+        <img src="URL_TO_screen-prayer-light.jpg" alt="شاشة مواقيت الصلاة - الوضع النهاري">
+        <img src="URL_TO_screen-adhkar.jpg" alt="شاشة الأذكار اليومية">
+        <img src="URL_TO_screen-mosques.jpg" alt="شاشة أقرب المساجد على الخريطة">
+      </div>
+    </div>
+  </section>
+
+  <!-- سياسة الخصوصية -->
+  <section id="privacy">
+    <div class="container">
+      <h2 class="title">سياسة الخصوصية لتطبيق محراب</h2>
+      <p class="subtitle">
+        نؤمن أن الخصوصية حق. لهذا يعمل محراب بدون إعلانات وبدون خوادم تجمع بياناتك — كل شيء يتم على جهازك فقط.
+      </p>
+
+      <div class="policy">
+        <h3>1) لمحة عامة</h3>
+        <p>
+          تطبيق <strong>محراب</strong> مصمم ليعمل محليًا على جهازك قدر الإمكان.
+          لا نمتلك خوادم لتخزين بياناتك ولا يمكننا الوصول لأي معلومات داخل هاتفك.
+        </p>
+
+        <h3>2) البيانات التي نستخدمها</h3>
+        <ul>
+          <li><strong>الموقع الجغرافي:</strong> لحساب مواقيت الصلاة وعرض المساجد. يُستخدم داخل جهازك فقط ولا يُرسل لنا.</li>
+          <li><strong>إعداداتك:</strong> مثل تفعيل الأذان والواجهة المفضلة — محفوظة محليًا داخل جهازك.</li>
+        </ul>
+
+        <h3>3) عدم الاتصال بخوادم</h3>
+        <p>
+          محراب لا يرسل بيانات شخصية لأي خادم.  
+          إذا ظهرت خرائط Google أو محتوى من شركات خارجية فالاتصال يتم مباشرة بين جهازك والخدمة، وليس معنا.
+        </p>
+
+        <h3>4) لا إعلانات</h3>
+        <ul>
+          <li>لا نستخدم إعلانات داخل التطبيق.</li>
+          <li>لا نستخدم مكتبات AdMob أو شبكات الإعلانات.</li>
+          <li>لا نجمع بيانات لأغراض تسويق أو تتبع.</li>
+        </ul>
+
+        <h3>5) تخزين البيانات</h3>
+        <p>
+          كل البيانات الضرورية للتشغيل محفوظة على جهازك. يمكنك حذفها بحذف التطبيق أو مسح بياناته.
+        </p>
+
+        <h3>6) حقوقك</h3>
+        <ul>
+          <li>يمكنك تعطيل GPS في أي وقت.</li>
+          <li>يمكنك حذف التطبيق متى شئت.</li>
+        </ul>
+
+        <h3>7) تواصل معنا</h3>
+        <p>
+          للاستفسارات:  
+          <a href="mailto:support@example.com">support@example.com</a>
+        </p>
+
+        <p style="font-size:.86rem;opacity:.8;">
+          آخر تحديث: يناير 2025
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer>
+    <div class="container">
+      © 2025 تطبيق محراب – جميع الحقوق محفوظة • طُوِّر بحب لخدمة المسلمين حول العالم 🌙
+    </div>
+  </footer>
+
+</body>
+</html>
